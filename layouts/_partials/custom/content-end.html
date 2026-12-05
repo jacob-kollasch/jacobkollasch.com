@@ -1,21 +1,54 @@
-{{- /* On section landing pages (Config & Verify, Theory, Labs), list the
-       section's sub-sections and pages as cards under the title.
-       Titles and links come from each page's front matter; the subtitle
-       uses the page's `description` if one is set. */ -}}
+{{- /* On section landing pages (Config & Verify, Theory, Labs, and their
+       topic folders), list what's inside under the title.
+       - Folders are expandable boxes: click to see their pages in place,
+         or use "Open folder" to go to the folder's own page.
+       - Pages are cards. Titles come from front matter; the subtitle uses
+         the page's `description` if one is set. */ -}}
 {{- if and .IsSection (not .IsHome) -}}
   {{- $items := union .Sections .RegularPages -}}
   {{- $items = where $items "Params.sidebar.exclude" "!=" true -}}
   {{- with $items.ByWeight -}}
-    <div class="hextra-cards hx:mt-6 hx:gap-4 hx:grid not-prose" style="--hextra-cards-grid-cols: 1;">
+    <div class="hx:mt-6 hx:gap-4 hx:grid not-prose">
       {{- range . -}}
-        {{- partial "shortcodes/card" (dict
-          "page"     .
-          "link"     .RelPermalink
-          "title"    (partial "utils/title" .)
-          "icon"     (cond .IsSection "folder" "document-text")
-          "subtitle" (.Description | default "")
-          "tagBorder" true
-        ) -}}
+        {{- if .IsSection -}}
+          {{- $children := where (union .Sections .RegularPages) "Params.sidebar.exclude" "!=" true -}}
+          <details class="hx-folder">
+            <summary>
+              <span class="hx-folder-chevron">{{ partial "utils/icon.html" (dict "name" "chevron-right" "attributes" "height=16") }}</span>
+              {{ partial "utils/icon.html" (dict "name" "folder" "attributes" "height=20") }}
+              <span class="hx-folder-title">{{ partial "utils/title" . }}</span>
+              <span class="hx-folder-count">{{ len $children }}</span>
+            </summary>
+            <div class="hx-folder-body">
+              {{- with .Description }}<p class="hx-folder-desc">{{ . }}</p>{{ end }}
+              {{- with $children.ByWeight }}
+                <ul>
+                  {{- range . }}
+                    <li>
+                      <a href="{{ .RelPermalink }}">
+                        {{- partial "utils/icon.html" (dict "name" (cond .IsSection "folder" "document-text") "attributes" "height=16") -}}
+                        <span>{{ partial "utils/title" . }}</span>
+                      </a>
+                      {{- with .Description }}<div class="hx-folder-item-desc">{{ . }}</div>{{ end }}
+                    </li>
+                  {{- end }}
+                </ul>
+              {{- else }}
+                <p class="hx-folder-empty">No pages yet.</p>
+              {{- end }}
+              <a class="hx-folder-open" href="{{ .RelPermalink }}">Open folder &rarr;</a>
+            </div>
+          </details>
+        {{- else -}}
+          {{- partial "shortcodes/card" (dict
+            "page"     .
+            "link"     .RelPermalink
+            "title"    (partial "utils/title" .)
+            "icon"     "document-text"
+            "subtitle" (.Description | default "")
+            "tagBorder" true
+          ) -}}
+        {{- end -}}
       {{- end -}}
     </div>
   {{- end -}}

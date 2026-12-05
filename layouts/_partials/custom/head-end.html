@@ -113,3 +113,40 @@
   .hx-recent-desc { margin-top: .25rem; font-size: .875rem; color: rgb(107 114 128); }
   .dark .hx-recent-desc { color: rgb(163 163 163); }
 </style>
+<style>
+  /* Expandable folders on section pages (layouts/_partials/custom/content-end.html) */
+  .hx-folder { border: 1px solid rgb(229 231 235); border-radius: .5rem; transition: box-shadow .2s, border-color .2s; }
+  .dark .hx-folder { border-color: rgb(38 38 38); }
+  .hx-folder:hover { border-color: rgb(209 213 219); box-shadow: 0 4px 6px -1px rgb(0 0 0 / .06); }
+  .dark .hx-folder:hover { border-color: rgb(64 64 64); box-shadow: none; }
+  .hx-folder > summary {
+    display: flex; align-items: center; gap: .5rem; padding: 1rem;
+    cursor: pointer; list-style: none; font-weight: 600; color: rgb(55 65 81);
+  }
+  .dark .hx-folder > summary { color: rgb(229 229 229); }
+  .hx-folder > summary::-webkit-details-marker { display: none; }
+  .hx-folder > summary svg { flex-shrink: 0; }
+  .hx-folder-chevron { display: inline-flex; color: rgb(156 163 175); transition: transform .15s; }
+  .hx-folder[open] .hx-folder-chevron { transform: rotate(90deg); }
+  .hx-folder-title { flex: 1; }
+  .hx-folder-count {
+    min-width: 1.5rem; padding: 0 .5rem; border-radius: 9999px; text-align: center;
+    font-size: .75rem; font-weight: 500; line-height: 1.25rem;
+    background: rgb(243 244 246); color: rgb(107 114 128);
+  }
+  .dark .hx-folder-count { background: rgb(38 38 38); color: rgb(163 163 163); }
+  .hx-folder-body { padding: 0 1rem 1rem 3.25rem; font-size: .9375rem; }
+  .hx-folder-body ul { list-style: none; margin: 0; padding: 0; }
+  .hx-folder-body li { padding: .25rem 0; }
+  .hx-folder-body li a { display: inline-flex; align-items: center; gap: .5rem; color: inherit; }
+  .hx-folder-body li a:hover span { text-decoration: underline; }
+  .hx-folder-body li svg { color: rgb(156 163 175); }
+  .hx-folder-desc, .hx-folder-item-desc, .hx-folder-empty { color: rgb(107 114 128); font-size: .875rem; }
+  .dark .hx-folder-desc, .dark .hx-folder-item-desc, .dark .hx-folder-empty { color: rgb(163 163 163); }
+  .hx-folder-desc { margin: 0 0 .5rem; }
+  .hx-folder-item-desc { padding-left: 1.5rem; }
+  .hx-folder-empty { margin: 0; }
+  .hx-folder-open { display: inline-block; margin-top: .75rem; font-size: .875rem; font-weight: 500; color: rgb(37 99 235); }
+  .dark .hx-folder-open { color: rgb(96 165 250); }
+  .hx-folder-open:hover { text-decoration: underline; }
+</style>
