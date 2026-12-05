@@ -2,7 +2,6 @@
 title: "Basic Device Security"
 date: 2026-12-05
 pinned: true
-aliases: [/config-verify/basic-device-security/]
 ---
 
 ## Purpose

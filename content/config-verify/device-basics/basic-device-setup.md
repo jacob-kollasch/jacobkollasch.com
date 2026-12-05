@@ -1,7 +1,6 @@
 ---
 title: "Basic Device Setup"
 date: 2026-12-05
-aliases: [/config-verify/basic-device-setup/]
 ---
 
 ## Purpose
