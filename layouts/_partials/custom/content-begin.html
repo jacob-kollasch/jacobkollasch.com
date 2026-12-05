@@ -1,0 +1,15 @@
+{{- /* On windows too narrow for Hextra's right-hand "On this page" panel
+       (under 1280px), show the same table of contents as a collapsible box
+       at the top of the doc. Hidden on wide screens, where the panel shows. */ -}}
+{{- if and .IsPage (ne .Params.toc false) -}}
+  {{- with .Fragments.Headings -}}
+    {{- with $.TableOfContents -}}
+      {{- if strings.Contains . "<li>" -}}
+        <details class="hx-inline-toc not-prose" open>
+          <summary>On this page</summary>
+          {{ . }}
+        </details>
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

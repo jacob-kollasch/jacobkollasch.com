@@ -1,0 +1,93 @@
+{{- /* Collapsible left sidebar (doc list) and right "On this page" TOC on
+       desktop. State is remembered per browser. Mobile is unchanged. */ -}}
+<style>
+  .hx-panel-toggle {
+    display: none; align-items: center; justify-content: center;
+    width: 1.75rem; height: 1.75rem; border-radius: .375rem;
+    color: rgb(107 114 128); cursor: pointer; background: transparent; border: 0;
+  }
+  .hx-panel-toggle:hover { background: rgb(0 0 0 / .05); color: rgb(17 24 39); }
+  .dark .hx-panel-toggle:hover { background: rgb(255 255 255 / .08); color: rgb(243 244 246); }
+  .hx-panel-toggle svg { width: 1rem; height: 1rem; transition: transform .15s; }
+  .hx-toggle-row { display: flex; padding: .75rem 1rem 0; }
+  .hx-toggle-row.right { justify-content: flex-start; padding: 1rem 0 0; }
+
+  @media (min-width: 768px) {
+    .hx-panel-toggle { display: inline-flex; }
+    .hx-toggle-row.left { justify-content: flex-end; }
+    html.hx-sb-collapsed .hextra-sidebar-container { width: 3rem !important; }
+    html.hx-sb-collapsed .hextra-sidebar-container > :not(.hx-toggle-row) { display: none !important; }
+    html.hx-sb-collapsed .hx-toggle-row.left { padding: .75rem .5rem 0; justify-content: center; }
+    html.hx-sb-collapsed .hx-toggle-row.left svg { transform: rotate(180deg); }
+  }
+  @media (min-width: 1280px) {
+    html.hx-toc-collapsed .hextra-toc { width: 3rem !important; padding-left: .5rem; padding-right: .5rem; }
+    html.hx-toc-collapsed .hextra-toc > :not(.hx-toggle-row) { display: none !important; }
+    html.hx-toc-collapsed .hx-toggle-row.right { justify-content: center; }
+    html.hx-toc-collapsed .hx-toggle-row.right svg { transform: rotate(180deg); }
+  }
+</style>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function get(k) { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } }
+    function set(k, v) { try { localStorage.setItem(k, v ? "1" : "0"); } catch (e) {} }
+    // Apply saved state before first paint to avoid a flash.
+    if (get("hx-sb-collapsed")) root.classList.add("hx-sb-collapsed");
+    if (get("hx-toc-collapsed")) root.classList.add("hx-toc-collapsed");
+
+    var chevronLeft = '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>';
+    var chevronRight = '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>';
+
+    function addToggle(panel, side, key, cls, label) {
+      var row = document.createElement("div");
+      row.className = "hx-toggle-row " + side;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hx-panel-toggle";
+      btn.innerHTML = side === "left" ? chevronLeft : chevronRight;
+      function sync() {
+        var collapsed = root.classList.contains(cls);
+        btn.setAttribute("aria-expanded", String(!collapsed));
+        btn.title = (collapsed ? "Show " : "Hide ") + label;
+        btn.setAttribute("aria-label", btn.title);
+      }
+      btn.addEventListener("click", function () {
+        var collapsed = root.classList.toggle(cls);
+        set(key, collapsed);
+        sync();
+      });
+      sync();
+      row.appendChild(btn);
+      panel.insertBefore(row, panel.firstChild);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var sidebar = document.querySelector(".hextra-sidebar-container");
+      // Only where the desktop sidebar actually lists docs (not on section landing pages).
+      if (sidebar && sidebar.querySelector("ul.hx\\:max-md\\:hidden")) {
+        addToggle(sidebar, "left", "hx-sb-collapsed", "hx-sb-collapsed", "doc list");
+      }
+      var toc = document.querySelector("nav.hextra-toc");
+      if (toc && toc.querySelector("ul")) {
+        addToggle(toc, "right", "hx-toc-collapsed", "hx-toc-collapsed", "table of contents");
+      }
+    });
+  })();
+</script>
+<style>
+  .hx-inline-toc {
+    margin: 0 0 1.5rem; padding: .75rem 1rem; font-size: .875rem;
+    border: 1px solid rgb(229 231 235); border-radius: .5rem;
+  }
+  .dark .hx-inline-toc { border-color: rgb(38 38 38); }
+  @media (min-width: 1280px) { .hx-inline-toc { display: none; } }
+  .hx-inline-toc summary { cursor: pointer; font-weight: 600; }
+  .hx-inline-toc ul { list-style: none; margin: 0; padding-left: 1rem; }
+  .hx-inline-toc > nav > ul { padding-left: 0; margin-top: .5rem; }
+  .hx-inline-toc li { margin: .25rem 0; }
+  .hx-inline-toc a { color: rgb(75 85 99); }
+  .dark .hx-inline-toc a { color: rgb(163 163 163); }
+  .hx-inline-toc a:hover { color: rgb(17 24 39); text-decoration: underline; }
+  .dark .hx-inline-toc a:hover { color: rgb(243 244 246); }
+</style>

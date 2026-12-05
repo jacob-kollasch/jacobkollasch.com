@@ -1,0 +1,22 @@
+{{- /* On section landing pages (Config & Verify, Theory, Labs), list the
+       section's sub-sections and pages as cards under the title.
+       Titles and links come from each page's front matter; the subtitle
+       uses the page's `description` if one is set. */ -}}
+{{- if and .IsSection (not .IsHome) -}}
+  {{- $items := union .Sections .RegularPages -}}
+  {{- $items = where $items "Params.sidebar.exclude" "!=" true -}}
+  {{- with $items.ByWeight -}}
+    <div class="hextra-cards hx:mt-6 hx:gap-4 hx:grid not-prose" style="--hextra-cards-grid-cols: 1;">
+      {{- range . -}}
+        {{- partial "shortcodes/card" (dict
+          "page"     .
+          "link"     .RelPermalink
+          "title"    (partial "utils/title" .)
+          "icon"     (cond .IsSection "folder" "document-text")
+          "subtitle" (.Description | default "")
+          "tagBorder" true
+        ) -}}
+      {{- end -}}
+    </div>
+  {{- end -}}
+{{- end -}}

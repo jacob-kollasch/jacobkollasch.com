@@ -1,0 +1,11 @@
+# Hugo build output and caches
+public/
+resources/_gen/
+.hugo_build.lock
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Obsidian import script cache (local vault paths)
+scripts/.vault-folders

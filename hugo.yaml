@@ -1,0 +1,50 @@
+# Hugo configuration file
+baseURL: https://www.jacobkollasch.com/
+locale: en-US
+title: Jacob Kollasch
+
+# Import Hextra as a Hugo module (version is pinned in go.mod)
+module:
+  imports:
+    - path: github.com/imfing/hextra
+
+enableRobotsTXT: true
+enableGitInfo: true
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: Config & Verify
+      pageRef: /config-verify
+      weight: 1
+    - name: Theory
+      pageRef: /theory
+      weight: 2
+    - name: Labs
+      pageRef: /labs
+      weight: 3
+    - name: About
+      pageRef: /about
+      weight: 4
+    - name: Search
+      weight: 5
+      params:
+        type: search
+
+params:
+  navbar:
+    displayTitle: true
+    displayLogo: false
+
+  footer:
+    displayCopyright: true
+    displayPoweredBy: true
+
+  editURL:
+    enable: false
