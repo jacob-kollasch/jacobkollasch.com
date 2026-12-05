@@ -102,7 +102,7 @@ sudo apt install libimage-exiftool-perl
 
 ### Netlify
 In the Netlify dashboard for the site, under **Site configuration → Build & deploy**:
-- **Repository:** `jacob-kollasch/jacobkollasch.com`.
+- **Repository:** `jacobkollasch/jacobkollasch.com`.
 - **Production branch:** `master`.
 - **Build command / publish directory:** leave as they are; `netlify.toml` overrides them
   (`hugo --gc --minify`, publish `public`, Hugo extended 0.170.1).

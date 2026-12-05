@@ -1,4 +1,4 @@
-module github.com/jacob-kollasch/jacobkollasch.com
+module github.com/jacobkollasch/jacobkollasch.com
 
 go 1.24.7
 
