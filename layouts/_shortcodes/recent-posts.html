@@ -1,0 +1,59 @@
+{{- /* Home page post stream: pinned posts as cards, then the newest posts.
+
+     Usage in content/_index.md:  {{< recent-posts >}}
+     Optional:                    {{< recent-posts count="5" >}}
+
+     A post is any page in the sections listed under params.recentPosts.sections
+     in hugo.yaml (Config & Verify, Theory, Labs). Newest first, by `date`.
+     Pin a post by adding `pinned: true` to its front matter. Pinned posts show
+     at the top (newest pinned first) and are left out of the recent list. */ -}}
+{{- $cfg := site.Params.recentPosts | default dict -}}
+{{- $count := .Get "count" | default $cfg.count | default 10 | int -}}
+{{- $sections := $cfg.sections | default (slice "config-verify" "theory" "labs") -}}
+
+{{- $posts := where site.RegularPages "Section" "in" $sections -}}
+{{- $posts = where $posts "Params.sidebar.exclude" "!=" true -}}
+{{- $pinned := where $posts "Params.pinned" true -}}
+{{- $recent := first $count (complement $pinned $posts).ByDate.Reverse -}}
+
+<div class="hx-recent not-prose">
+  {{- with $pinned.ByDate.Reverse }}
+    <h2 class="hx-recent-heading">
+      {{- partial "utils/icon.html" (dict "name" "bookmark" "attributes" "height=18") -}}
+      Pinned
+    </h2>
+    <div class="hextra-cards hx:mt-4 hx:gap-4 hx:grid" style="--hextra-cards-grid-cols: 2;">
+      {{- range . }}
+        {{- partial "shortcodes/card" (dict
+          "link"      .RelPermalink
+          "title"     .LinkTitle
+          "icon"      "bookmark"
+          "subtitle"  (.Description | default "")
+          "tag"       (site.GetPage .Section).LinkTitle
+          "tagBorder" true
+        ) -}}
+      {{- end }}
+    </div>
+  {{- end }}
+
+  {{- with $recent }}
+    <h2 class="hx-recent-heading">
+      {{- partial "utils/icon.html" (dict "name" "clock" "attributes" "height=18") -}}
+      Recent posts
+    </h2>
+    <ul class="hx-recent-list">
+      {{- range . }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            <div class="hx-recent-meta">
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+              <span class="hx-recent-section">{{ (site.GetPage .Section).LinkTitle }}</span>
+            </div>
+            <div class="hx-recent-title">{{ .LinkTitle }}</div>
+            {{- with .Description }}<div class="hx-recent-desc">{{ . }}</div>{{ end }}
+          </a>
+        </li>
+      {{- end }}
+    </ul>
+  {{- end }}
+</div>
