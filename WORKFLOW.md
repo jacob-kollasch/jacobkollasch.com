@@ -42,7 +42,7 @@ Sections: `config-verify`, `theory`, `labs`. Forgot the syntax? `python3 scripts
   every run, so new notes are found automatically. Only run `--rescan` if you
   move the vault or rename those two folders.
 - Fix any `[[wikilinks]]` or image embeds the script lists (see `scripts/README.md`).
-- Optional: add `description: ...` to the front matter for a one-line summary on the section page.
+- The script asks for a one-line description (Enter to skip). It shows under the title in the home page's recent and pinned lists, and in search results and link previews.
 
 #### Adding a photo or screenshot
 Phone photos carry hidden location data (GPS) and device info. Strip it before

@@ -2,7 +2,8 @@
 """Bring Obsidian notes into the Hugo site.
 
 For each note it:
-  1. adds Hugo front matter (title from the file name) if the note has none
+  1. adds Hugo front matter (title from the file name) if the note has none,
+     and asks for an optional one-line description (press Enter to skip)
   2. renames the file to a URL-friendly slug ("Basic Device Setup.md" -> "basic-device-setup.md")
   3. shifts every heading down one level (# -> ##, ## -> ###, ...) so the
      page title stays the only H1; code blocks are left alone
@@ -109,9 +110,37 @@ def shift_headings(text: str) -> str:
     return "".join(out)
 
 
-def front_matter(title: str) -> str:
-    safe = title.replace('"', '\\"')
-    return f'---\ntitle: "{safe}"\ndate: {date.today().isoformat()}\n---\n\n'
+def yaml_str(value: str) -> str:
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def front_matter(title: str, description: str = "") -> str:
+    fm = f"---\ntitle: {yaml_str(title)}\ndate: {date.today().isoformat()}\n"
+    if description:
+        fm += f"description: {yaml_str(description)}\n"
+    return fm + "---\n\n"
+
+
+def ask_description(title: str) -> str:
+    """Ask for a one-line description. Enter skips; no prompt when not run in a terminal."""
+    if not sys.stdin.isatty():
+        return ""
+    try:
+        answer = input(f'Description for "{title}" (one line, Enter to skip): ')
+    except EOFError:
+        return ""
+    return " ".join(answer.split())
+
+
+def add_description(fm: str, description: str) -> str:
+    """Insert a description line just before the closing --- of a YAML front matter block."""
+    head, sep, tail = fm.rstrip("\n").rpartition("\n---")
+    if not sep:
+        return fm
+    return f"{head}\ndescription: {yaml_str(description)}{sep}{tail}\n\n"
+
+
+DESC_LINE = re.compile(r"^description:", re.M)
 
 
 def split_front_matter(text: str) -> tuple[str, str]:
@@ -138,7 +167,9 @@ def process(src: Path, dest_dir: Path, copy: bool, dry: bool, update: bool = Fal
         new = text
         action = "rename only (already has front matter)"
     else:
-        new = front_matter(title) + shift_headings(text).lstrip("\n")
+        updating = update and dest.exists() and dest.resolve() != src.resolve()
+        desc = "" if (dry or updating) else ask_description(title)
+        new = front_matter(title, desc) + shift_headings(text).lstrip("\n")
         action = "front matter + headings"
 
     if dest.exists() and dest.resolve() != src.resolve():
@@ -149,6 +180,11 @@ def process(src: Path, dest_dir: Path, copy: bool, dry: bool, update: bool = Fal
         # Keep the site copy's front matter (title, date, description you added)
         # and replace only the body with the newer vault content.
         old_fm, _ = split_front_matter(dest.read_text(encoding="utf-8"))
+        if old_fm and old_fm.startswith("---") and not DESC_LINE.search(old_fm) and not dry:
+            # Page has no description yet: offer to add one.
+            desc = ask_description(title)
+            if desc:
+                old_fm = add_description(old_fm, desc)
         if old_fm:
             _, new_body = split_front_matter(new)
             new = old_fm + new_body

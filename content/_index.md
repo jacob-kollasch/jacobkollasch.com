@@ -1,7 +1,7 @@
 ---
 title: Jacob Kollasch
 layout: hextra-home
-description: "My enterprise networking knowledge base: Cisco config templates, theory notes and EVE-NG labs, from CCNA and CCNP topics to anything networking related."
+description: "My enterprise networking knowledge base: configuration templates, theory notes on protocols and concepts, and EVE-NG labs, from CCNA/CCNP topics to anything networking related."
 ---
 
 {{< hextra/hero-headline >}}
