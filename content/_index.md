@@ -1,15 +1,15 @@
 ---
 title: Jacob Kollasch
 layout: hextra-home
+description: "My enterprise networking knowledge base: Cisco config templates, theory notes and EVE-NG labs, from CCNA and CCNP topics to anything networking related."
 ---
 
 {{< hextra/hero-headline >}}
-  Jacob Kollasch
+  Configure it. Verify it. Understand it.
 {{< /hextra/hero-headline >}}
 
-<!-- TODO (Jacob): replace the placeholder below with your own 1–3 sentence intro to the site. -->
 {{< hextra/hero-subtitle >}}
-  [Your intro goes here: what this site is and who it's for.]
+  My enterprise networking knowledge base: Cisco config templates, theory notes and <span style="white-space:nowrap">EVE-NG</span> labs, from CCNA and CCNP topics to anything networking related.
 {{< /hextra/hero-subtitle >}}
 
 <div class="hx:mt-6" style="width:100%">
