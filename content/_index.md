@@ -21,3 +21,5 @@ layout: hextra-home
 {{< /cards >}}
 
 </div>
+
+{{< recent-posts >}}

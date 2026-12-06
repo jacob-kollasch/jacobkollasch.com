@@ -38,6 +38,12 @@ menu:
         type: search
 
 params:
+  # Home page post stream ({{< recent-posts >}} in content/_index.md).
+  # Pin a post with `pinned: true` in its front matter.
+  recentPosts:
+    count: 10
+    sections: [config-verify, theory, labs]
+
   navbar:
     displayTitle: true
     displayLogo: false
