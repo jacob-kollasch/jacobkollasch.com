@@ -46,7 +46,12 @@ params:
 
   navbar:
     displayTitle: true
-    displayLogo: false
+    displayLogo: true
+    logo:
+      path: favicon.svg
+      dark: logo-dark.svg
+      width: 28
+      height: 28
 
   footer:
     displayCopyright: true
