@@ -9,7 +9,7 @@ description: "My enterprise networking knowledge base: Cisco config templates, t
 {{< /hextra/hero-headline >}}
 
 {{< hextra/hero-subtitle >}}
-  My enterprise networking knowledge base: Cisco config templates, theory notes and <span style="white-space:nowrap">EVE-NG</span> labs, from CCNA and CCNP topics to anything networking related.
+  My enterprise networking knowledge base: configuration templates, theory notes on protocols and concepts, and <span style="white-space:nowrap">EVE-NG</span> labs, from CCNA/CCNP topics to anything networking related.
 {{< /hextra/hero-subtitle >}}
 
 <div class="hx:mt-6" style="width:100%">
