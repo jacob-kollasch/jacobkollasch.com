@@ -150,3 +150,22 @@
   .dark .hx-folder-open { color: rgb(96 165 250); }
   .hx-folder-open:hover { text-decoration: underline; }
 </style>
+<style>
+  /* "Recently updated" strip on section pages (layouts/_partials/custom/content-end.html) */
+  .hx-updated { margin-top: 1.5rem; padding: .75rem 1rem; border-radius: .5rem; background: rgb(249 250 251); }
+  .dark .hx-updated { background: rgb(23 23 23); }
+  .hx-updated > summary {
+    display: flex; align-items: center; gap: .5rem; cursor: pointer; list-style: none;
+    font-size: .875rem; font-weight: 600; color: rgb(75 85 99);
+  }
+  .dark .hx-updated > summary { color: rgb(212 212 212); }
+  .hx-updated > summary::-webkit-details-marker { display: none; }
+  .hx-updated[open] .hx-folder-chevron { transform: rotate(90deg); }
+  .hx-updated ul { list-style: none; margin: .5rem 0 0; padding: 0 0 0 3rem; font-size: .875rem; color: rgb(107 114 128); }
+  .dark .hx-updated ul { color: rgb(163 163 163); }
+  .hx-updated li { padding: .2rem 0; }
+  .hx-updated li a { font-weight: 500; color: rgb(31 41 55); }
+  .dark .hx-updated li a { color: rgb(229 229 229); }
+  .hx-updated li a:hover { text-decoration: underline; }
+  .hx-updated-sep { margin: 0 .4rem; }
+</style>
