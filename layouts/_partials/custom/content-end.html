@@ -4,6 +4,38 @@
          or use "Open folder" to go to the folder's own page.
        - Pages are cards. Titles come from front matter; the subtitle uses
          the page's `description` if one is set. */ -}}
+{{- /* "Recently updated" strip at the top of the main sections (Config &
+       Verify, Theory, Labs): the newest pages by last edit (git commit date),
+       collapsible, and the browser remembers if it was collapsed. Hidden
+       while the section has no pages. */ -}}
+{{- if and .IsSection (not .IsHome) .Parent.IsHome -}}
+  {{- $recent := where .RegularPagesRecursive "Params.sidebar.exclude" "!=" true -}}
+  {{- with first 3 $recent.ByLastmod.Reverse -}}
+    <details class="hx-updated not-prose" open>
+      <summary>
+        <span class="hx-folder-chevron">{{ partial "utils/icon.html" (dict "name" "chevron-right" "attributes" "height=16") }}</span>
+        {{ partial "utils/icon.html" (dict "name" "clock" "attributes" "height=18") }}
+        <span>Recently updated</span>
+      </summary>
+      <ul>
+        {{- range . }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ partial "utils/title" . }}</a>
+            {{- if not .Parent.Parent.IsHome }}<span class="hx-updated-sep">·</span><span>{{ .Parent.LinkTitle }}</span>{{ end }}
+            {{- "" }}<span class="hx-updated-sep">·</span><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format "Jan 2, 2006" }}</time>
+          </li>
+        {{- end }}
+      </ul>
+    </details>
+    <script>
+      (function () {
+        var d = document.currentScript.previousElementSibling, k = "hx-updated-collapsed";
+        try { if (localStorage.getItem(k) === "1") d.removeAttribute("open"); } catch (e) {}
+        d.addEventListener("toggle", function () { try { localStorage.setItem(k, d.open ? "0" : "1"); } catch (e) {} });
+      })();
+    </script>
+  {{- end -}}
+{{- end -}}
 {{- if and .IsSection (not .IsHome) -}}
   {{- $items := union .Sections .RegularPages -}}
   {{- $items = where $items "Params.sidebar.exclude" "!=" true -}}
