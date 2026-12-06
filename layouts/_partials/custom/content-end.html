@@ -2,8 +2,9 @@
        topic folders), list what's inside under the title.
        - Folders are expandable boxes: click to see their pages in place,
          or use "Open folder" to go to the folder's own page.
-       - Pages are cards. Titles come from front matter; the subtitle uses
-         the page's `description` if one is set. */ -}}
+       - Pages are cards with just their title. Descriptions are left out
+         here to keep browsing clean; they show in the home page stream
+         (recent and pinned) and in search results / link previews. */ -}}
 {{- /* "Recently updated" strip at the top of the main sections (Config &
        Verify, Theory, Labs): the newest pages by last edit (git commit date),
        collapsible, and the browser remembers if it was collapsed. Hidden
@@ -52,7 +53,6 @@
               <span class="hx-folder-count">{{ len $children }}</span>
             </summary>
             <div class="hx-folder-body">
-              {{- with .Description }}<p class="hx-folder-desc">{{ . }}</p>{{ end }}
               {{- with $children.ByWeight }}
                 <ul>
                   {{- range . }}
@@ -61,7 +61,6 @@
                         {{- partial "utils/icon.html" (dict "name" (cond .IsSection "folder" "document-text") "attributes" "height=16") -}}
                         <span>{{ partial "utils/title" . }}</span>
                       </a>
-                      {{- with .Description }}<div class="hx-folder-item-desc">{{ . }}</div>{{ end }}
                     </li>
                   {{- end }}
                 </ul>
@@ -77,7 +76,6 @@
             "link"     .RelPermalink
             "title"    (partial "utils/title" .)
             "icon"     "document-text"
-            "subtitle" (.Description | default "")
             "tagBorder" true
           ) -}}
         {{- end -}}

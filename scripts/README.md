@@ -70,7 +70,7 @@ python3 scripts/obsidian-import.py --update config-verify "Basic Device Setup"
 ```
 
 The page's existing front matter (title, date, any `description` you added) is
-kept; only the body is replaced with the vault content, with headings shifted
+kept (if it has no description yet, the script offers to add one); only the body is replaced with the vault content, with headings shifted
 as usual. Anything you edited by hand in the site copy's body, such as fixed
 wikilinks, is replaced, so fix those in the vault note instead if you can.
 Use `--dry-run` with it to check first.
@@ -97,6 +97,9 @@ python3 scripts/obsidian-import.py --dry-run config-verify "Basic Device Setup"
 - **Images**: put the note in its own folder with the image next to it
   (`content/labs/ospf-lab/index.md` + `topology.png`) and change
   `![[topology.png]]` to `![Topology](topology.png)`.
-- **Description (optional)**: add `description: ...` to the front matter to
-  show a one-line summary under the page's card on the section page.
+- **Description (optional)**: the script asks for a one-line description when
+  it imports a new note (press Enter to skip). It shows under the page's title
+  in the home page's recent and pinned lists, and in search results and link
+  previews. To add or change one later, edit the `description: ...` line in the
+  front matter.
 - Check it with `hugo server`, then commit and push.
